@@ -58,7 +58,3 @@ func d1p1(startPos int, input string) int {
 	fmt.Println(startPos, string(dir), amt, dial, dial%100)
 	return dial % 100
 }
-
-func d1p2() {
-	fmt.Println("Solve day 1, part 2")
-}
