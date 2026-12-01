@@ -26,7 +26,17 @@ namespace AOC2026
                     }
                 }
             }
+            return PartTwo(skus);
+        }
+
+        private static string PartOne(Dictionary<int, int> skus)
+        {
             return skus.OrderByDescending(sku => sku.Value).Select(sku => sku.Key).Take(3).Aggregate(1, (acc, sku) => acc * sku).ToString();
+        }
+
+        private static string PartTwo(Dictionary<int, int> skus)
+        {
+            return skus.OrderBy(sku => sku.Value).Select(sku => sku.Key).Take(3).Aggregate(1, (acc, sku) => acc * sku).ToString();
         }
     }
 }
