@@ -4,7 +4,7 @@ namespace AOC2026
     {
         public static string Solve()
         {
-            var total = "";
+            var skus = new Dictionary<int, int>();
             using (StreamReader reader = File.OpenText("./DayOne/input.txt"))
             {
                 while (!reader.EndOfStream)
@@ -15,10 +15,18 @@ namespace AOC2026
                         continue;
                     }
 
-                    total += $"{line} ";
+                    var id = int.Parse(line);
+                    if (skus.TryGetValue(id, out int value))
+                    {
+                        skus[id] = ++value;
+                    }
+                    else
+                    {
+                        skus[id] = 1;
+                    }
                 }
             }
-            return total.ToString().TrimEnd();
+            return skus.OrderByDescending(sku => sku.Value).Select(sku => sku.Key).Take(3).Aggregate(1, (acc, sku) => acc * sku).ToString();
         }
     }
 }
