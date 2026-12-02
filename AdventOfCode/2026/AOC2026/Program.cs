@@ -14,6 +14,9 @@
                 case 1:
                     Console.WriteLine(DayOne.Solve());
                     break;
+                case 2:
+                    Console.WriteLine(DayTwo.Solve());
+                    break;
                 default:
                     Console.WriteLine("Invalid day specified.");
                     break;
