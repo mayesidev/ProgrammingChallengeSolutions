@@ -15,18 +15,47 @@ namespace AOC2026
                         continue;
                     }
 
+                    line = SortLine(line);
                     total += CalculateDistances(line);
                 }
             }
-            // Its consistently over by 1.
-            return (total - 1).ToString();
+
+            return total.ToString();
+        }
+
+        private static readonly string colorKey = "roygbv";
+
+        private static string SortLine(string line)
+        {
+            // Started calculating out the distances, but decided to just shortcut it and hardcode, since it was a simple, consistent order.
+
+            // string uniqueColors = "oygbv";
+            // var sortOrder = new List<char>('r');
+            // while (uniqueColors.Length > 0)
+            // {
+            //     if(uniqueColors.Length==1)
+            //     {
+            //         sortOrder.Add(uniqueColors[0]);
+            //         break;
+            //     }
+
+            //     var distances = new Dictionary<char, int>();
+            //     foreach (char uniqueColor in uniqueColors)
+            //     {
+            //         distances[uniqueColor] = CalculateDistances($"{uniqueColor}");
+            //     }
+            //     char maxDistanceColor = distances.MaxBy(kvp => kvp.Value).Key;
+            //     sortOrder.Add(maxDistanceColor);
+            //     uniqueColors = new(uniqueColors.Where(c => c != maxDistanceColor).ToArray());
+            // }
+            
+            return new(line.OrderBy(c => "rvbgyo".IndexOf(c)).ToArray());
         }
 
         private static int CalculateDistances(string line)
         {
-            var colorKey = "roygbv";
             var totalDistance = 0;
-            var priorStep = char.MinValue;
+            var priorStep = 'r';
             foreach (char step in line)
             {
                 var stepIndex = colorKey.IndexOf(step) + 1;
@@ -49,6 +78,7 @@ namespace AOC2026
 
                 priorStep = step;
             }
+
             return totalDistance;
         }
     }
